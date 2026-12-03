@@ -1,0 +1,12 @@
+node_modules
+dist
+*.local
+.DS_Store
+.claude/settings.local.json
+*.tsbuildinfo
+assets-src/
+social/frames-*
+
+# vídeos de redes sociais e renders (pesados, fora do site)
+social/
+/*.mp4

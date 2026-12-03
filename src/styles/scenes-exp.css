@@ -1,0 +1,528 @@
+/* ───────────── EXP 01 ───────────── */
+.e1-box {
+  visibility: hidden;
+}
+.e1-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d0d0d;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.hybrid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.e1-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--f-tech);
+  font-size: 0.72rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.1em;
+  color: var(--ivory);
+}
+.e1-hud::before,
+.e1-hud::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(232, 224, 208, 0.7);
+}
+.e1-hud::before {
+  left: 14px;
+  top: 14px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.e1-hud::after {
+  right: 14px;
+  bottom: 14px;
+  border-left: 0;
+  border-top: 0;
+}
+.e1-hud-row {
+  position: absolute;
+  left: 26px;
+  top: 22px;
+  right: 26px;
+  display: flex;
+  justify-content: space-between;
+}
+.rec {
+  color: var(--red);
+}
+.e1-hud-list {
+  position: absolute;
+  left: 26px;
+  bottom: 40px;
+  display: flex;
+  gap: 1.1em;
+  flex-wrap: wrap;
+}
+.e1-progress {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 26px;
+  height: 2px;
+  background: rgba(232, 224, 208, 0.15);
+}
+.e1-progress div {
+  height: 100%;
+  background: var(--acid);
+  transform-origin: left;
+}
+.e1-placeholder {
+  position: absolute;
+  right: 26px;
+  top: 44px;
+  max-width: 22em;
+  text-align: right;
+  color: var(--ivory);
+  background: rgba(13, 13, 13, 0.6);
+  padding: 0.3em 0.5em;
+  font-size: 0.66rem;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* ───────────── EXP 02 ───────────── */
+.e2-space {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+.e2-wall {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.e2-surface {
+  position: absolute;
+  inset: 0;
+  background-color: #4e4842;
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.e2-window {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(196, 151, 61, 0.35);
+  background: #0d0d0d;
+}
+.e2-guides {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: 0;
+}
+.e2-guides i {
+  position: absolute;
+  left: -20%;
+  width: 230%;
+  opacity: 0.7;
+  height: 0;
+  border-top: 1px dashed var(--acid);
+  transform-origin: 0 0;
+  transform: scaleX(var(--draw, 0));
+}
+.e2-guides b,
+.e2-guides em {
+  position: absolute;
+  color: var(--acid);
+  font-weight: 400;
+  font-style: normal;
+  white-space: nowrap;
+  font-size: calc(var(--su, 1) * 16px);
+}
+.e2-guides b {
+  left: 102%;
+  top: 46%;
+}
+.e2-guides em {
+  left: 2%;
+  transform: translateY(-140%);
+}
+.e2-sign {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 2%;
+  height: 19.5%;
+  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
+}
+.e2-letters {
+  position: absolute;
+  font-family: var(--f-struct);
+  font-size: calc(var(--su, 1) * 100px);
+  line-height: 1.25;
+  padding-top: 0.08em;
+  letter-spacing: 0.06em;
+  color: #6e4425;
+  backface-visibility: hidden;
+}
+.e2-letters.front {
+  color: transparent;
+  background: linear-gradient(180deg, #e8e0d0 0%, #c4973d 45%, #b87540 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 calc(var(--ext, 0) * 18px) rgba(196, 151, 61, 0.6));
+}
+.e2-cup {
+  position: absolute;
+  left: 62%;
+  width: 30%;
+  bottom: 74%;
+  aspect-ratio: 1;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.e2-cup-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
+}
+.e2-steam {
+  position: absolute;
+  left: 16%;
+  width: 56%;
+  bottom: 74%;
+  aspect-ratio: 400 / 500;
+  overflow: visible;
+}
+.e2-steam path,
+.e2-steam-overlay path {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 10px rgba(232, 224, 208, 0.6));
+}
+.e2-steam-overlay {
+  position: absolute;
+  opacity: 0;
+  overflow: visible;
+  z-index: 4;
+}
+.e2-steam-overlay path {
+  stroke-width: calc(6px - var(--k, 0) * 3px);
+  stroke-dasharray: calc(1 - var(--k, 0) * 0.98) calc(var(--k, 0) * 0.02);
+}
+.e2-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(166, 255, 45, 0.35) 48%, rgba(232, 224, 208, 0.55) 50%, transparent 56%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+}
+.e2-floor {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: 100%;
+  height: 120%;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(196, 151, 61, 0.55), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(232, 224, 208, 0.06) 0 1px, transparent 1px 8%),
+    #1a1816;
+}
+.e2-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--carbon);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.e2-label {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 6.5vh;
+  color: var(--ivory-dim);
+  font-size: 0.68rem;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 819px) {
+  .e2-label {
+    display: none;
+  }
+}
+
+/* ───────────── MASCOTE ───────────── */
+.mascot {
+  overflow: visible;
+  display: block;
+}
+.mascot .m-struct {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  opacity: var(--struct, 0);
+}
+.mascot .m-struct text {
+  fill: var(--brass);
+  stroke: none;
+  font-family: var(--f-tech);
+  font-size: 14px;
+}
+.mascot .m-outline {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: calc(2.5px + var(--matter, 0) * 1px);
+  stroke-dasharray: var(--sketch, 0) 1;
+  stroke: color-mix(in srgb, #2a170c calc(var(--matter, 0) * 100%), var(--ivory));
+}
+.mascot .m-crease {
+  fill: none;
+  stroke-width: calc(6px - var(--volume, 0) * 2px);
+  stroke-linecap: round;
+  stroke: color-mix(in srgb, #2a170c calc(var(--matter, 0) * 100%), var(--ivory));
+}
+.mascot .m-fill-vol {
+  opacity: calc(var(--volume, 0) * (1 - var(--matter, 0)));
+}
+.mascot .m-fill-mat {
+  opacity: var(--matter, 0);
+}
+.mascot .m-spec {
+  fill: #f3e6cf;
+  opacity: calc(var(--matter, 0) * 0.35);
+}
+.mascot .m-limbs {
+  fill: none;
+  stroke: color-mix(in srgb, #2a170c calc(var(--matter, 0) * 100%), var(--ivory));
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: var(--limbs, 0);
+}
+.mascot .m-limbs circle,
+.mascot .m-limbs ellipse {
+  fill: color-mix(in srgb, #2a170c calc(var(--matter, 0) * 100%), var(--ivory));
+  stroke: none;
+}
+.mascot .m-face {
+  opacity: var(--expr, 0);
+}
+.mascot .m-brow,
+.mascot .m-mouth {
+  fill: none;
+  stroke: #1a0e07;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.mascot .m-mouth {
+  fill: #1a0e07;
+}
+
+/* ───────────── EXP 03 ───────────── */
+.e3-mascot {
+  position: absolute;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.e3-mascot:focus-visible {
+  outline-offset: 10px;
+}
+
+.e3-stages {
+  position: absolute;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: rgba(232, 224, 208, 0.55);
+}
+.e3-stages li {
+  display: flex;
+  gap: 0.7em;
+  transition: color 0.3s;
+}
+.e3-stages li b {
+  font-weight: 400;
+  color: var(--brass);
+}
+.e3-stages li.on {
+  color: var(--ivory);
+}
+.e3-stages li.now {
+  color: var(--acid);
+}
+.e3-bubble {
+  position: absolute;
+  padding: 0.7rem 1rem;
+  background: var(--ivory);
+  color: var(--carbon);
+  font-family: var(--f-expr);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.15;
+  max-width: 15rem;
+  opacity: 0;
+  transform-origin: 0 100%;
+}
+.e3-bubble::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  bottom: -10px;
+  border: 10px solid transparent;
+  border-top-color: var(--ivory);
+  border-bottom: 0;
+}
+.e3-bubble small {
+  display: block;
+  font-family: var(--f-tech);
+  font-style: normal;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  opacity: 0.6;
+}
+.film-frame {
+  position: absolute;
+  border: 1px solid rgba(232, 224, 208, 0.6);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(196, 151, 61, 0.25), transparent 60%),
+    #151515;
+}
+.film-frame::before,
+.film-frame::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7%;
+  background: repeating-linear-gradient(90deg, transparent 0 4%, rgba(232, 224, 208, 0.5) 4% 7%, transparent 7% 11%);
+  opacity: 0.7;
+}
+.film-frame::before {
+  top: 1.5%;
+}
+.film-frame::after {
+  bottom: 1.5%;
+}
+.e3-frame {
+  opacity: 0;
+  z-index: -1;
+}
+.e3-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--ivory);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 819px) {
+  .e3-stages {
+    font-size: 0.58rem;
+    gap: 0.3rem;
+  }
+}
+
+/* personagem renderizado — alinhado ao corpo do vetor (corpo 17,6%–82,4% da caixa 400×500) */
+.render-fit {
+  position: absolute;
+  height: 91.9%;
+  top: 16.2%;
+  left: 50%;
+  transform: translateX(-46%);
+  max-width: none;
+  pointer-events: none;
+}
+.render-fit.hop {
+  animation: hop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes hop {
+  40% {
+    transform: translateX(-46%) translateY(-9%) scale(1.02, 0.97);
+  }
+}
+.e3-svg {
+  position: absolute;
+  inset: 0;
+}
+.e3-svg .mascot {
+  width: 100%;
+  height: 100%;
+}
+
+/* fachada: antes/depois fotográfico revelado pela onda */
+.e2-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+.e2-front {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--acid);
+  box-shadow: 0 0 18px 4px rgba(166, 255, 45, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.e2-wall > .e2-steam {
+  bottom: auto;
+  transform-origin: 50% 100%;
+}
+.e2-after img,
+.e2-after video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+.e2-after video {
+  opacity: 0;
+}
+/* passagem 01 → 02: o quadro do filme vira o vidro da vitrine (recorte exato da foto da fachada) */
+.e1-shop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-repeat: no-repeat;
+  /* vidro da vitrine na foto: x 11,75%–69,25%, y 28,5%–86% */
+  background-size: 173.9% 173.9%;
+  background-position: 27.65% 67.06%;
+  pointer-events: none;
+}

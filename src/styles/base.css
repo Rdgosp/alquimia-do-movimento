@@ -1,0 +1,208 @@
+/* ───────────── ALQUIMIA DO MOVIMENTO — tokens ───────────── */
+:root {
+  --carbon: #0d0d0d;
+  --petro: #102326;
+  --ivory: #e8e0d0;
+  --ivory-dim: rgba(232, 224, 208, 0.8);
+  --ivory-faint: rgba(232, 224, 208, 0.2);
+  --copper: #b87540;
+  --brass: #c4973d;
+  --red: #d9472b;
+  --acid: #a6ff2d;
+
+  --f-struct: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-expr: 'Instrument Serif', 'Times New Roman', serif;
+  --f-tech: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+
+  /* escala tipográfica áurea: 16 · φⁿ */
+  --t-0: 0.75rem;
+  --t-1: 1rem;
+  --t-2: clamp(1.15rem, 0.9rem + 0.9vw, 1.618rem);
+  --t-3: clamp(1.6rem, 1rem + 2.2vw, 2.618rem);
+  --t-4: clamp(2.2rem, 1rem + 4.4vw, 4.236rem);
+  --t-5: clamp(3rem, 0.8rem + 7.6vw, 6.854rem);
+  --t-6: clamp(3.4rem, 0.5rem + 10.5vw, 11.09rem);
+
+  /* espaços áureos */
+  --s-1: 0.618rem;
+  --s-2: 1rem;
+  --s-3: 1.618rem;
+  --s-4: 2.618rem;
+  --s-5: 4.236rem;
+
+  --gutter: clamp(1.1rem, 4vw, 4.236rem);
+  --golden: 61.8%;
+  --minor: 38.2%;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --nav-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--carbon);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 0;
+}
+body {
+  margin: 0;
+  font-family: var(--f-tech);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+::selection {
+  background: var(--acid);
+  color: var(--carbon);
+}
+:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: var(--acid);
+  color: var(--carbon);
+  padding: 0.6rem 1rem;
+  font-family: var(--f-tech);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* tipografias */
+.t-struct {
+  font-family: var(--f-struct);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
+}
+.t-expr {
+  font-family: var(--f-expr);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+.t-tech {
+  font-family: var(--f-tech);
+  font-size: var(--t-0);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kicker {
+  font-family: var(--f-tech);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  display: inline-flex;
+  gap: 0.75em;
+  align-items: center;
+}
+.kicker::before {
+  content: '';
+  width: 2.2em;
+  height: 1px;
+  background: currentColor;
+}
+.acid {
+  color: var(--acid);
+}
+.red {
+  color: var(--red);
+}
+.brass {
+  color: var(--brass);
+}
+
+/* ───────────── botões ───────────── */
+.btn {
+  --b: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.95em 1.4em;
+  border: 1px solid var(--b);
+  background: transparent;
+  color: var(--ivory);
+  font-family: var(--f-tech);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+  min-height: 44px;
+}
+.btn:hover {
+  background: var(--ivory);
+  color: var(--carbon);
+}
+.btn--acid {
+  --b: var(--acid);
+  background: var(--acid);
+  color: var(--carbon);
+}
+.btn--acid:hover {
+  background: transparent;
+  color: var(--acid);
+}
+.btn--ghost {
+  --b: rgba(232, 224, 208, 0.5);
+}
+.btn .arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--f-tech);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--ivory-faint);
+  color: var(--ivory-dim);
+}
+.tag--demo {
+  border-color: rgba(166, 255, 45, 0.45);
+  color: var(--acid);
+}

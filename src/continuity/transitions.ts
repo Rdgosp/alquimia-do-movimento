@@ -1,0 +1,273 @@
+import type { EaseName } from './math'
+
+/**
+ * CONTRATOS DE TRANSIÇÃO — Princípio de Continuidade Causal.
+ * Cada passagem principal declara o que existe antes, o que causa a mudança, o que é transferido
+ * e como o resultado dá origem à próxima cena. Os intervalos (range) são lidos pelas cenas:
+ * alterar aqui altera o comportamento real.
+ *
+ * range: intervalo de progresso local da cena de ORIGEM ([a,b] em 0..1), exceto quando indicado `on: 'to'`.
+ */
+export type TransitionContract = {
+  id: string
+  from: string
+  to: string
+  transferred: string
+  cause: string
+  action: string
+  transformation: string
+  startPose: string
+  endPose: string
+  scale: string
+  rotation: string
+  depth: string
+  material: string
+  light: string
+  camera: string
+  range: [number, number]
+  on?: 'from' | 'to'
+  ease: EaseName
+  reverse: string
+  mobile: string
+  assets: string[]
+  meaning: string
+}
+
+export const TRANSITIONS: TransitionContract[] = [
+  {
+    id: 'inicio>engenharia',
+    from: 'inicio',
+    to: 'engenharia',
+    transferred: 'A linha de energia (onda WebGL)',
+    cause: 'A rolagem drena a energia das linhas tipográficas para a onda',
+    action: 'As frases do conflito colapsam verticalmente sobre a linha; a onda se contrai num ponto',
+    transformation: 'Texto → linha → ponto de luz',
+    startPose: 'Onda horizontal de borda a borda, centro vertical',
+    endPose: 'Ponto de luz no centro óptico do instrumento (desktop: 66% x / mobile: 50% x, 34% y)',
+    scale: 'Comprimento da onda 1 → 0',
+    rotation: 'Nenhuma',
+    depth: 'Plano único',
+    material: 'Luz marfim → núcleo latão',
+    light: 'Intensidade concentra no ponto',
+    camera: 'Fixa (o mundo se move, não a câmera)',
+    range: [0.55, 1],
+    ease: 'easeInOut',
+    reverse: 'O ponto se expande de volta na onda e as frases se reabrem',
+    mobile: 'Mesmo gesto, ponto deslocado para o terço superior',
+    assets: ['W-01 shader da onda (procedural)'],
+    meaning: 'A ideia é energia antes de ser forma.',
+  },
+  {
+    id: 'engenharia>ruptura',
+    from: 'engenharia',
+    to: 'ruptura',
+    transferred: 'A estrutura áurea (quadrados de construção) e o ponto de luz',
+    cause: 'O conhecimento acumulado (índice 01/02/03) se consolida em estrutura',
+    action: 'A construção áurea se expande e encaixa numa grade perfeita que ocupa a tela',
+    transformation: 'Construção geométrica → grade de regras',
+    startPose: 'Retângulo áureo dentro do instrumento',
+    endPose: 'Grade de módulos de borda a borda',
+    scale: 'Instrumento 1 → grade 1:1 tela',
+    rotation: 'Anéis do instrumento travam em 0°',
+    depth: 'Plano',
+    material: 'Latão → linhas de marfim técnico',
+    light: 'Neutra, fria, ordenada',
+    camera: 'Fixa',
+    range: [0.9, 1],
+    ease: 'easeInOut',
+    reverse: 'A grade se recolhe ao retângulo áureo',
+    mobile: 'Grade 5×8',
+    assets: ['SVG procedural'],
+    meaning: 'Dominar as regras é a condição para quebrá-las.',
+  },
+  {
+    id: 'ruptura>exp01',
+    from: 'ruptura',
+    to: 'exp01',
+    transferred: 'Os módulos da grade, reorganizados como lâminas de um diafragma',
+    cause: 'A onda atravessa a grade (deslocamento = seno da distância ao front de onda)',
+    action: 'Módulos giram, rompem o alinhamento, revelam cor e convergem num diafragma de câmera que se abre',
+    transformation: 'Grade → caos com lógica → íris → abertura',
+    startPose: 'Grade alinhada',
+    endPose: 'Íris totalmente aberta, lâminas fora do quadro',
+    scale: 'Raio da abertura 0 → 1,4 diagonal',
+    rotation: 'Lâminas tangentes ao círculo, giro de 0 → 45°',
+    depth: 'Lâminas acima, captação abaixo',
+    material: 'Linhas frias → bordas latão e vermelho alquímico',
+    light: 'Luz verde do chroma vaza pela abertura',
+    camera: 'Avança através da íris',
+    range: [0.74, 1],
+    ease: 'easeInOut',
+    reverse: 'A íris se fecha e as lâminas voltam a ser grade',
+    mobile: 'Menos lâminas (10), abertura vertical',
+    assets: ['A-01 captação chroma (vídeo/sequência)'],
+    meaning: 'A IA deixa de ser ideia abstrata: a câmera atravessa para aplicações concretas.',
+  },
+  {
+    id: 'exp01>exp02',
+    from: 'exp01',
+    to: 'exp02',
+    transferred: 'O enquadramento (a moldura do plano)',
+    cause: 'O diretor caminha até a câmera; a câmera recua (dolly out)',
+    action: 'O quadro encolhe até o retângulo exato do vidro da vitrine; no caminho, o conteúdo se transforma no interior da cafeteria',
+    transformation: 'Enquadramento de filme → enquadramento de um espaço real (outro cliente, mesma linguagem)',
+    startPose: 'Composição em tela cheia',
+    endPose: 'Retângulo da vitrine (medido em tempo real da cena 02)',
+    scale: 'Tela cheia → vitrine',
+    rotation: '0',
+    depth: 'Filme passa a ser objeto dentro do espaço',
+    material: 'Imagem → luz emitida pela vitrine',
+    light: 'O filme passa a iluminar a calçada',
+    camera: 'Recuo',
+    range: [0.82, 1],
+    ease: 'easeInOut',
+    reverse: 'A câmera avança para dentro da vitrine',
+    mobile: 'Mesmo recuo, vitrine maior no quadro',
+    assets: ['A-02 fachada real (foto ou plate de vídeo)'],
+    meaning: 'A mesma direção que enquadra uma fábrica enquadra uma loja de bairro.',
+  },
+  {
+    id: 'exp02>exp03',
+    from: 'exp02',
+    to: 'exp03',
+    transferred: 'O vapor da xícara gigante (curva em S)',
+    cause: 'O calor da intervenção digital',
+    action: 'A câmera persegue o vapor; a curva sobe, se isola e vira o traço central de um grão',
+    transformation: 'Vapor → traço → desenho',
+    startPose: 'Vapor sobre a xícara',
+    endPose: 'Curva central do grão (medida do SVG do personagem)',
+    scale: 'Pequeno → altura do personagem',
+    rotation: '0',
+    depth: 'Fachada fica para trás',
+    material: 'Fumaça translúcida → traço marfim',
+    light: 'Fachada escurece; o traço é a única luz',
+    camera: 'Avança e sobe',
+    range: [0.84, 1],
+    ease: 'easeInOut',
+    reverse: 'O traço desce e volta a ser vapor',
+    mobile: 'Igual',
+    assets: ['SVG procedural'],
+    meaning: 'Um personagem nasce de um detalhe da marca.',
+  },
+  {
+    id: 'exp03>exp04',
+    from: 'exp03',
+    to: 'exp04',
+    transferred: 'O personagem completo',
+    cause: 'A pose congela (registro)',
+    action: 'Surge a moldura de película ao redor; o quadro vai para a posição do fotograma na timeline',
+    transformation: 'Personagem vivo → fotograma',
+    startPose: 'Personagem no centro',
+    endPose: 'Fotograma central da timeline (zoom inicial da cena 04)',
+    scale: '1 → tamanho do fotograma',
+    rotation: '0',
+    depth: 'Plano',
+    material: 'Volume → imagem',
+    light: 'Neutra de ilha de edição',
+    camera: 'Fixa; na cena 04 recua revelando a timeline',
+    range: [0.86, 1],
+    ease: 'easeInOut',
+    reverse: 'O fotograma volta a ser personagem e reage ao cursor',
+    mobile: 'Igual',
+    assets: ['C-01 personagem (SVG provisório / 3D futuro)'],
+    meaning: 'O personagem vira material de comunicação.',
+  },
+  {
+    id: 'exp04>exp05',
+    from: 'exp04',
+    to: 'exp05',
+    transferred: 'A peça vertical 9:16',
+    cause: 'O visitante é o destino da peça: ela vem até ele',
+    action: 'A peça vertical deixa a grade, centraliza e se encaixa na tela de um celular',
+    transformation: 'Conteúdo → interface',
+    startPose: 'Card 9:16 na grade de peças',
+    endPose: 'Tela do celular (medida da cena 05)',
+    scale: 'Card → tela',
+    rotation: '0',
+    depth: 'Ganha moldura física',
+    material: 'Imagem → vidro',
+    light: 'Brilho de tela',
+    camera: 'Fixa',
+    range: [0.84, 1],
+    ease: 'easeInOut',
+    reverse: 'A tela volta a ser card na grade',
+    mobile: 'Celular ocupa o centro',
+    assets: ['Peças D-01…D-06'],
+    meaning: 'A comunicação deixa de ser unidirecional.',
+  },
+  {
+    id: 'exp05>exp06',
+    from: 'exp05',
+    to: 'exp06',
+    transferred: 'A tela do celular',
+    cause: 'A conversa ganha profundidade',
+    action: 'A tela se inclina para trás e se torna o chão de um pequeno mundo explorável',
+    transformation: 'Interface plana → espaço 3D',
+    startPose: 'Celular de frente',
+    endPose: 'Tabuleiro inclinado (rotateX 54°)',
+    scale: 'Tela → tabuleiro',
+    rotation: 'X 0 → 54°',
+    depth: 'Plano → profundidade',
+    material: 'Vidro → piso',
+    light: 'Luz rasante de latão',
+    camera: 'Sobe e olha para baixo',
+    range: [0.82, 1],
+    ease: 'easeInOut',
+    reverse: 'O piso se levanta e volta a ser tela',
+    mobile: 'Tabuleiro menor, controle por toque',
+    assets: ['SVG/CSS procedural'],
+    meaning: 'O público entra na história.',
+  },
+  {
+    id: 'exp06>trajetoria',
+    from: 'exp06',
+    to: 'trajetoria',
+    transferred: 'A onda (pulso emitido pelo tabuleiro)',
+    cause: 'O desafio concluído — ou a passagem do visitante',
+    action: 'O tabuleiro emite um pulso radial que se achata e volta a ser a linha de onda',
+    transformation: 'Espaço de jogo → onda com harmônicos',
+    startPose: 'Tabuleiro no centro',
+    endPose: 'Onda horizontal (1 harmônico)',
+    scale: 'Raio 0 → tela',
+    rotation: '0',
+    depth: 'Profundidade → plano',
+    material: 'Piso → luz',
+    light: 'Verde ácido → latão',
+    camera: 'Recuo',
+    range: [0.8, 1],
+    ease: 'easeInOut',
+    reverse: 'A onda se enrola de volta em pulso',
+    mobile: 'Igual',
+    assets: ['W-01 shader'],
+    meaning: 'Toda a demonstração volta à mesma energia de origem.',
+  },
+  {
+    id: 'trajetoria>revelacao',
+    from: 'trajetoria',
+    to: 'revelacao',
+    transferred: 'A onda complexa (soma de 8 frequências)',
+    cause: 'Fim do acúmulo',
+    action: 'As frequências se cancelam; a onda fica quase imóvel',
+    transformation: 'Intensidade → silêncio',
+    startPose: 'Onda com 8 harmônicos',
+    endPose: 'Linha quase reta',
+    scale: 'Amplitude 1 → 0,04',
+    rotation: '0',
+    depth: 'Plano',
+    material: 'Latão → marfim',
+    light: 'Diminui',
+    camera: 'Fixa',
+    range: [0.85, 1],
+    ease: 'smooth',
+    reverse: 'As frequências retornam',
+    mobile: 'Igual',
+    assets: [],
+    meaning: 'Imobilidade é reflexão.',
+  },
+]
+
+export const T = (id: string) => {
+  const t = TRANSITIONS.find((x) => x.id === id)
+  if (!t) throw new Error(`Transição não declarada: ${id}`)
+  return t
+}

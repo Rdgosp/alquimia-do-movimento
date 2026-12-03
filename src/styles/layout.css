@@ -1,0 +1,252 @@
+/* ───────────── camadas ───────────── */
+.world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+}
+.no-webgl .world-canvas {
+  background: radial-gradient(ellipse at 50% 60%, var(--petro), var(--carbon) 70%);
+}
+
+.track {
+  position: relative;
+  z-index: 1;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spacers {
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.spacer {
+  width: 1px;
+}
+.spacer-end {
+  height: 100vh;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  contain: layout style;
+}
+.scene.is-visible {
+  visibility: visible;
+}
+.scene.is-active {
+  pointer-events: auto;
+}
+.scene * {
+  pointer-events: inherit;
+}
+
+/* ───────────── modo estático: movimento reduzido / leitura ───────────── */
+.static-mode .stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+.static-mode .spacers {
+  display: none;
+}
+.static-mode .scene {
+  position: relative;
+  inset: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  visibility: visible;
+  pointer-events: auto;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ivory-faint);
+}
+
+/* ───────────── estrutura das experiências ─────────────
+   Leitura em primeiro lugar: uma zona escura suave (não um card) isola o texto da imagem e da onda.
+   Hierarquia: o que é → a provocação → o que faz → para quem → ação. */
+.exp-copy {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  width: min(29rem, calc(var(--minor) - var(--gutter)));
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  z-index: 5;
+}
+.exp-copy::before {
+  content: '';
+  position: absolute;
+  inset: -40vh calc(-1 * var(--gutter) - 2rem) -40vh -7rem;
+  background: radial-gradient(ellipse 70% 55% at 62% 50%, rgba(13, 13, 13, 0.94) 40%, rgba(13, 13, 13, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+  opacity: clamp(0, calc(var(--o, 0) * 2), 1);
+}
+.exp-copy .kicker {
+  color: var(--brass);
+}
+.exp-copy h2 {
+  margin: 0;
+  font-family: var(--f-struct);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--t-3);
+  line-height: 0.95;
+  color: var(--ivory);
+}
+.exp-copy .headline {
+  font-family: var(--f-expr);
+  font-style: italic;
+  font-size: var(--t-2);
+  line-height: 1.2;
+  color: var(--ivory);
+  margin: 0;
+}
+.exp-copy .body {
+  margin: 0;
+  color: var(--ivory-dim);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 34em;
+}
+.exp-copy .for {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ivory-dim);
+}
+.exp-copy .for b {
+  font-weight: 400;
+  color: var(--brass);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin-right: 0.5em;
+}
+.exp-copy .row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.exp-copy .nature {
+  font-size: 0.72rem;
+  color: var(--ivory-dim);
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+}
+.exp-copy .nature::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+  flex: none;
+}
+
+.exp-visual {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--nav-h) + 2vh);
+  bottom: 8vh;
+  width: calc(var(--golden) - var(--gutter) * 1.5);
+}
+
+@media (max-width: 819px) {
+  :root {
+    --nav-h: 56px;
+  }
+  .exp-copy {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    transform: none;
+    gap: 0.6rem;
+    padding: 2.6rem var(--gutter) calc(env(safe-area-inset-bottom) + 1.4rem);
+    background: linear-gradient(180deg, rgba(13, 13, 13, 0), rgba(13, 13, 13, 0.94) 2.4rem, #0d0d0d);
+  }
+  .exp-copy::before {
+    display: none;
+  }
+  .exp-copy .body {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .exp-copy .for {
+    display: none;
+  }
+  .exp-copy h2 {
+    font-size: 1.7rem;
+  }
+  .exp-copy .headline {
+    font-size: 1.1rem;
+  }
+  .exp-copy .kicker {
+    font-size: 0.66rem;
+  }
+  .exp-copy .kicker::before {
+    display: none;
+  }
+  .exp-copy .row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .exp-copy .btn {
+    padding: 0.8em 1.1em;
+    font-size: 0.72rem;
+  }
+  .exp-copy .nature {
+    font-size: 0.66rem;
+  }
+  .exp-visual {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: var(--nav-h);
+    bottom: 44vh;
+  }
+  .static-mode .exp-copy {
+    position: relative;
+    margin-top: 58vh;
+    bottom: auto;
+  }
+}
+.copy-reveal > * {
+  opacity: clamp(0, calc(var(--o, 0) * 1.7 - var(--i, 0) * 0.13), 1);
+  transform: translateY(calc((1 - clamp(0, calc(var(--o, 0) * 1.7 - var(--i, 0) * 0.13), 1)) * 22px));
+}
+.static-mode .copy-reveal > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* corte de navegação direta */
+#cut {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: var(--carbon);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s var(--ease);
+}
+#cut.on {
+  opacity: 1;
+}

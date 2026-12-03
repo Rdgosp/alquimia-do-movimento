@@ -1,0 +1,418 @@
+/* ───────────── ATO I ───────────── */
+.hero-ghost {
+  position: absolute;
+  inset: 12vh 0 auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+  opacity: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.ghost-row {
+  display: flex;
+  white-space: nowrap;
+  font-family: var(--f-struct);
+  font-size: clamp(2rem, 6vw, 5.5rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 224, 208, 0.045);
+  animation: marquee 60s linear infinite;
+}
+.ghost-row.rev {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.hero-copy {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 24vh;
+}
+.hero-kicker {
+  margin: 0 0 var(--s-3);
+  animation: rise 1.2s var(--ease) both;
+}
+.hero-title {
+  margin: 0;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+}
+.hero-title .l1,
+.hero-title .l2 {
+  display: block;
+  font-size: var(--t-5);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.hero-title .l1 {
+  animation: rise 1.4s 0.15s var(--ease) both;
+}
+.hero-title .l2 {
+  color: rgba(232, 224, 208, 0.72);
+  animation: rise 1.4s 0.35s var(--ease) both;
+}
+.hero-title .diff {
+  display: inline-block;
+  color: var(--acid);
+  font-size: 1.32em;
+  text-transform: none;
+  margin-left: 0.1em;
+  will-change: transform;
+  animation: diff-in 1.8s 0.8s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
+}
+@keyframes diff-in {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.hero-id {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 7vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  animation: rise 1.4s 0.9s var(--ease) both;
+}
+.hero-name {
+  font-size: var(--t-3);
+  letter-spacing: 0.02em;
+}
+.hero-role {
+  color: var(--brass);
+}
+.hero-tag {
+  color: var(--ivory);
+}
+.hero-offer {
+  margin: 0.4rem 0 0;
+  max-width: 30rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ivory-dim);
+}
+.hero-cta {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 7vh;
+  display: flex;
+  gap: 0.75rem;
+  animation: rise 1.4s 1.1s var(--ease) both;
+}
+.hero-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2vh;
+  transform: translateX(-50%);
+  color: var(--ivory-dim);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.62rem;
+}
+.cue-line {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(var(--acid), transparent);
+  animation: cue 2.4s var(--ease) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@media (max-width: 819px) {
+  .hero-copy {
+    top: 15vh;
+  }
+  .hero-title .l1,
+  .hero-title .l2 {
+    font-size: clamp(2.6rem, 12.5vw, 4rem);
+  }
+  .hero-id {
+    bottom: 15vh;
+  }
+  .hero-offer {
+    font-size: 0.82rem;
+  }
+  .hero-name {
+    font-size: 1.5rem;
+  }
+  .hero-cta {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 7vh;
+    flex-direction: row;
+  }
+  .hero-cta .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.9em 0.6em;
+    font-size: 0.68rem;
+  }
+  .hero-cue {
+    display: none;
+  }
+}
+
+/* ───────────── ATO II ───────────── */
+.a2-instrument {
+  position: absolute;
+  width: min(84vh, 56vw);
+  aspect-ratio: 1;
+  left: 66%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.a2-instrument svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.a2-copy {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--nav-h) + 8vh);
+  width: min(28rem, 30vw);
+}
+.a2-intro {
+  font-family: var(--f-expr);
+  font-style: italic;
+  font-size: var(--t-3);
+  line-height: 1.08;
+  margin: var(--s-3) 0 0;
+}
+.a2-beats {
+  position: relative;
+  margin-top: var(--s-4);
+  height: 13rem;
+}
+.a2-beat {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+}
+.a2-beat .t-struct {
+  display: block;
+  font-size: var(--t-3);
+  line-height: 0.95;
+}
+.a2-beat .note {
+  display: block;
+  margin-top: var(--s-2);
+  color: var(--brass);
+}
+.a2-index {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 8vh;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--s-3);
+}
+.a2-index li {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  color: var(--ivory-dim);
+}
+.a2-index b {
+  font-weight: 400;
+  color: var(--brass);
+}
+.a2-index li.on {
+  color: var(--ivory);
+}
+.a2-sightline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@media (max-width: 819px) {
+  .a2-instrument {
+    width: min(78vw, 42vh);
+    left: 50%;
+    top: 30%;
+  }
+  .a2-copy {
+    top: 53vh;
+    width: auto;
+    right: var(--gutter);
+  }
+  .a2-intro {
+    font-size: 1.35rem;
+    margin-top: 0.6rem;
+  }
+  .a2-beats {
+    margin-top: 1rem;
+    height: 8rem;
+  }
+  .a2-beat .t-struct {
+    font-size: 1.8rem;
+  }
+  .a2-index {
+    bottom: 3vh;
+    gap: 1rem;
+  }
+}
+
+/* ───────────── ATO III ───────────── */
+.a3-grid {
+  position: absolute;
+  inset: 0;
+}
+.a3-tile {
+  position: absolute;
+  border: 1px solid rgba(232, 224, 208, 0.13);
+  background: rgba(13, 13, 13, 0.0);
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+.a3-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tile-fill, transparent);
+  opacity: var(--fill, 0);
+}
+.a3-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--carbon);
+  opacity: 0;
+}
+.a3-text {
+  text-shadow: 0 2px 24px rgba(13, 13, 13, 0.9);
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.a3-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-50%);
+  margin: 0;
+  max-width: min(92vw, 62rem);
+}
+.a3-rules {
+  font-size: var(--t-5);
+}
+.a3-obstacle {
+  font-family: var(--f-expr);
+  font-style: italic;
+  font-size: var(--t-3);
+  line-height: 1.1;
+  max-width: 26ch;
+}
+.a3-pair {
+  width: 100%;
+  max-width: none;
+}
+.a3-pair .order {
+  display: block;
+  font-size: var(--t-5);
+}
+.a3-pair .rupt {
+  display: block;
+  font-size: calc(var(--t-5) * 1.25);
+  color: var(--red);
+  margin-left: 18vw;
+}
+.a3-ai {
+  max-width: min(44rem, 70vw);
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+.a3-ai .a {
+  display: block;
+  font-family: var(--f-tech);
+  font-size: var(--t-1);
+  color: var(--ivory-dim);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+.a3-ai .b {
+  display: block;
+  font-size: var(--t-4);
+}
+.a3-ai .b em {
+  color: var(--acid);
+}
+.a3-text::before {
+  content: '';
+  position: absolute;
+  inset: -22vh -10vw -22vh calc(-1 * var(--gutter));
+  background: radial-gradient(ellipse 60% 60% at 30% 50%, rgba(13, 13, 13, 0.9) 35%, rgba(13, 13, 13, 0) 100%);
+  z-index: -1;
+}
+.a3-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 35%, rgba(217, 71, 43, 0.4), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(166, 255, 45, 0.14), transparent 40%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+@media (max-width: 819px) {
+  .a3-pair .rupt {
+    margin-left: 6vw;
+  }
+  .a3-rules {
+    font-size: 3rem;
+  }
+  .a3-obstacle {
+    font-size: 1.6rem;
+  }
+}
+.a3-rules {
+  margin: 0.4em 0 0;
+  font-weight: 400;
+}
+.a2-dot circle {
+  fill: color-mix(in srgb, #c4973d calc(var(--k, 0) * 100%), #6b6b6b);
+}
+.a2-dot text {
+  fill: rgba(232, 224, 208, calc(0.6 - var(--k, 0) * 0.6));
+}
