@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit",
-    "render:post": "node scripts/render-post.mjs"
+    "render:post": "node scripts/render-post.mjs",
+    "publicar": "node scripts/publicar.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^5.1.0",
